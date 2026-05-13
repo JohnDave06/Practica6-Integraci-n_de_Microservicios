@@ -63,7 +63,11 @@ const mascotas = [
 
 // Insertar datos si la tabla está vacía
 db.get('SELECT COUNT(*) as count FROM mascotas', (err, row) => {
-  if (row.count === 0) {
+  if (err) {
+    console.error('Error al verificar tabla:', err);
+    return;
+  }
+  if (row && row.count === 0) {
     mascotas.forEach(m => {
       db.run(
         'INSERT INTO mascotas VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
