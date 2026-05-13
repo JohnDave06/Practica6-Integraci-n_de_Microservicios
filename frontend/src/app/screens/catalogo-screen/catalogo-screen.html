@@ -1,0 +1,23 @@
+<div class="catalogo-container">
+  <h1>Catálogo de Mascotas</h1>
+
+  <div *ngIf="cargando" class="loading">
+    <p>Cargando mascotas...</p>
+  </div>
+
+  <div *ngIf="error" class="error">
+    <p>{{ error }}</p>
+  </div>
+
+  <div *ngIf="!cargando && !error" class="mascotas-grid">
+    <div *ngFor="let mascota of mascotas" class="mascota-card">
+      <img [src]="mascota.imagen" [alt]="mascota.nombre" />
+      <h3>{{ mascota.nombre }}</h3>
+      <p><strong>Especie:</strong> {{ mascota.especie }}</p>
+      <p><strong>Edad:</strong> {{ mascota.edad }} años</p>
+      <p><strong>Tamaño:</strong> {{ mascota.tamano }}</p>
+      <p>{{ mascota.descripcion }}</p>
+      <button [routerLink]="['/detalle', mascota.id]">Ver Detalles</button>
+    </div>
+  </div>
+</div>

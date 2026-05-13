@@ -1,0 +1,14 @@
+<div class="pet-card" *ngIf="pet">
+  <img [src]="pet.imagen" [alt]="pet.nombre" class="pet-image" />
+  <div class="pet-info">
+    <h3>{{ pet.nombre }}</h3>
+    <div class="pet-meta">
+      <span class="badge">{{ pet.especie }}</span>
+      <span class="badge edad">{{ pet.edad }} años</span>
+    </div>
+    <p class="pet-description">{{ pet.descripcion }}</p>
+    <button [routerLink]="['/detalle', pet.id]" class="btn-details">
+      Ver Detalles
+    </button>
+  </div>
+</div>

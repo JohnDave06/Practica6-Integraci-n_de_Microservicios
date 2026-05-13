@@ -1,0 +1,55 @@
+<div class="contacto-container">
+  <h1>Contacto</h1>
+  <p class="intro-text">Envíanos tu mensaje y nos pondremos en contacto pronto</p>
+
+  <div *ngIf="exito" class="success-message">
+    ✓ Mensaje enviado correctamente
+  </div>
+
+  <div *ngIf="error" class="error-message">
+    ✗ {{ error }}
+  </div>
+
+  <form (ngSubmit)="enviarMensaje()" class="contacto-form">
+    <div class="form-group">
+      <label for="nombre">Nombre</label>
+      <input
+        type="text"
+        id="nombre"
+        [(ngModel)]="formulario.nombre"
+        name="nombre"
+        required
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="correo">Correo Electrónico</label>
+      <input
+        type="email"
+        id="correo"
+        [(ngModel)]="formulario.correo"
+        name="correo"
+        required
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="mensaje">Mensaje</label>
+      <textarea
+        id="mensaje"
+        [(ngModel)]="formulario.mensaje"
+        name="mensaje"
+        rows="6"
+        required
+      ></textarea>
+    </div>
+
+    <button
+      type="submit"
+      [disabled]="enviando"
+      class="submit-button"
+    >
+      {{ enviando ? 'Enviando...' : 'Enviar Mensaje' }}
+    </button>
+  </form>
+</div>

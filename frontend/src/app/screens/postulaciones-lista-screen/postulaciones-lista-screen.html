@@ -1,0 +1,48 @@
+<div class="postulaciones-lista-container">
+  <h1>Mis Postulaciones</h1>
+
+  <div *ngIf="estadisticas" class="estadisticas-card">
+    <p><strong>Total de postulaciones:</strong> {{ estadisticas.total }}</p>
+  </div>
+
+  <div *ngIf="cargando" class="loading">
+    <p>Cargando postulaciones...</p>
+  </div>
+
+  <div *ngIf="error" class="error">
+    <p>{{ error }}</p>
+  </div>
+
+  <div *ngIf="!cargando && !error">
+    <div *ngIf="postulaciones.length === 0" class="empty-state">
+      <p>No tienes postulaciones aún</p>
+    </div>
+
+    <div *ngIf="postulaciones.length > 0" class="postulaciones-tabla">
+      <table>
+        <thead>
+          <tr>
+            <th>Solicitante</th>
+            <th>Correo</th>
+            <th>Mascota</th>
+            <th>Estado</th>
+            <th>Fecha</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let post of postulaciones">
+            <td>{{ post.nombre_solicitante }}</td>
+            <td>{{ post.correo }}</td>
+            <td>{{ post.nombre_mascota }}</td>
+            <td>
+              <span [class]="'estado-' + post.estado.toLowerCase().replace(' ', '-')">
+                {{ post.estado }}
+              </span>
+            </td>
+            <td>{{ post.fecha_creacion | date: 'short' }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

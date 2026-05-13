@@ -1,0 +1,48 @@
+<div class="detalle-container" *ngIf="!cargando && mascota">
+  <button [routerLink]="['/catalogo']" class="back-button">← Volver</button>
+
+  <div class="detalle-content">
+    <img [src]="mascota.imagen" [alt]="mascota.nombre" class="mascota-imagen" />
+    
+    <div class="mascota-info">
+      <h1>{{ mascota.nombre }}</h1>
+      
+      <div class="info-grid">
+        <div class="info-item">
+          <span class="label">Especie:</span>
+          <span class="value">{{ mascota.especie }}</span>
+        </div>
+        <div class="info-item">
+          <span class="label">Edad:</span>
+          <span class="value">{{ mascota.edad }} años</span>
+        </div>
+        <div class="info-item">
+          <span class="label">Tamaño:</span>
+          <span class="value">{{ mascota.tamano }}</span>
+        </div>
+      </div>
+
+      <div class="descripcion">
+        <h2>Descripción</h2>
+        <p>{{ mascota.descripcion }}</p>
+      </div>
+
+      <div class="requisitos">
+        <h2>Requisitos para adopción</h2>
+        <p>{{ mascota.requisitos }}</p>
+      </div>
+
+      <button class="postular-btn" (click)="postular()">
+        Postularme para adoptar
+      </button>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="cargando" class="loading">
+  <p>Cargando información...</p>
+</div>
+
+<div *ngIf="error" class="error">
+  <p>{{ error }}</p>
+</div>

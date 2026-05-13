@@ -1,0 +1,79 @@
+<div class="postulacion-container">
+  <h1>Postulación para Adopción</h1>
+
+  <div *ngIf="exito" class="success-message">
+    ✓ Postulación enviada correctamente
+  </div>
+
+  <div *ngIf="error" class="error-message">
+    ✗ {{ error }}
+  </div>
+
+  <form (ngSubmit)="enviarPostulacion()" class="postulacion-form">
+    <div class="form-group">
+      <label for="nombre">Nombre Completo</label>
+      <input
+        type="text"
+        id="nombre"
+        [(ngModel)]="formulario.nombre_solicitante"
+        name="nombre_solicitante"
+        required
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="correo">Correo Electrónico</label>
+      <input
+        type="email"
+        id="correo"
+        [(ngModel)]="formulario.correo"
+        name="correo"
+        required
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="mascota">Mascota</label>
+      <select
+        id="mascota"
+        [(ngModel)]="formulario.nombre_mascota"
+        name="nombre_mascota"
+        required
+      >
+        <option value="">Selecciona una mascota</option>
+        <option *ngFor="let m of mascotas" [value]="m.nombre">
+          {{ m.nombre }}
+        </option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="experiencia">Experiencia Previa con Animales</label>
+      <textarea
+        id="experiencia"
+        [(ngModel)]="formulario.experiencia_previa"
+        name="experiencia_previa"
+        rows="3"
+      ></textarea>
+    </div>
+
+    <div class="form-group">
+      <label for="hogar">Descripción del Hogar</label>
+      <textarea
+        id="hogar"
+        [(ngModel)]="formulario.descripcion_hogar"
+        name="descripcion_hogar"
+        rows="3"
+        required
+      ></textarea>
+    </div>
+
+    <button
+      type="submit"
+      [disabled]="enviando"
+      class="submit-button"
+    >
+      {{ enviando ? 'Enviando...' : 'Enviar Postulación' }}
+    </button>
+  </form>
+</div>
