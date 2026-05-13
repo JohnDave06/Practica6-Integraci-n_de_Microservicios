@@ -6,44 +6,61 @@ services:
       context: ./frontend
       dockerfile: Dockerfile
     ports:
-      - "4200:4200"
+      - '4200:4200'
     environment:
       - API_URL=http://localhost
+    depends_on:
+      - ms-mascotas
+      - ms-postulaciones
+      - ms-contacto
     networks:
       - adoptaya-network
+    restart: unless-stopped
 
   ms-mascotas:
     build:
       context: ./backend/ms-mascotas
       dockerfile: Dockerfile
     ports:
-      - "3001:3001"
+      - '3001:3001'
     networks:
       - adoptaya-network
-    environment:
-      - PORT=3001
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3001/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
 
   ms-postulaciones:
     build:
       context: ./backend/ms-postulaciones
       dockerfile: Dockerfile
     ports:
-      - "3002:3002"
+      - '3002:3002'
     networks:
       - adoptaya-network
-    environment:
-      - PORT=3002
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3002/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
 
   ms-contacto:
     build:
       context: ./backend/ms-contacto
       dockerfile: Dockerfile
     ports:
-      - "3003:3003"
+      - '3003:3003'
     networks:
       - adoptaya-network
-    environment:
-      - PORT=3003
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3003/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
 
 networks:
   adoptaya-network:
