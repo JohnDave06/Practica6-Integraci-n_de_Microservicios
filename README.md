@@ -1,32 +1,28 @@
-# AdoptaYa
+# AdoptaYa - Práctica 6 Microservicios
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.14.
+## Equipo 7
 
-## Development server
+- johndave06
+- 1AngelST1
 
-To start a local development server, run:
+## Proyecto
 
-```bash
-ng serve
-```
+Plataforma web de adopción de mascotas con arquitectura de microservicios.
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Carpetas
 
-## Code scaffolding
+- `frontend/` - Aplicación Angular (puerto 4200)
+- `backend/` - Microservicios Node.js/Express
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Microservicios
 
-```bash
-ng generate component component-name
-```
+1. ms-mascotas (puerto 3001)
+2. ms-postulaciones (puerto 3002)
+3. ms-contacto (puerto 3003)
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Instalación y ejecución
 
-```bash
-ng generate --help
-```
-
-## Building
+Ver las instrucciones en cada carpeta respectiva.
 
 To build the project run:
 
