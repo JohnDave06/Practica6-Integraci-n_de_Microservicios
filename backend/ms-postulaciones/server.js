@@ -27,6 +27,11 @@ db.run(`
   )
 `);
 
+// Health check
+app.get('/health', (req, res) => {
+  res.json({ status: 'OK', service: 'ms-postulaciones' });
+});
+
 // Endpoints
 app.get('/api/postulaciones', (req, res) => {
   db.all('SELECT * FROM postulaciones', (err, rows) => {

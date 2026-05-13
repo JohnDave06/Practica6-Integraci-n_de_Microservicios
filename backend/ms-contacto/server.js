@@ -24,6 +24,11 @@ db.run(`
   )
 `);
 
+// Health check
+app.get('/health', (req, res) => {
+  res.json({ status: 'OK', service: 'ms-contacto' });
+});
+
 // Endpoints
 app.get('/api/mensajes', (req, res) => {
   db.all('SELECT * FROM mensajes ORDER BY fecha_creacion DESC', (err, rows) => {

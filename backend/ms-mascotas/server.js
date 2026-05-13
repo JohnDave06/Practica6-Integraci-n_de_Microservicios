@@ -73,6 +73,11 @@ db.get('SELECT COUNT(*) as count FROM mascotas', (err, row) => {
   }
 });
 
+// Health check
+app.get('/health', (req, res) => {
+  res.json({ status: 'OK', service: 'ms-mascotas' });
+});
+
 // Endpoints
 app.get('/api/mascotas', (req, res) => {
   db.all('SELECT * FROM mascotas', (err, rows) => {
@@ -102,3 +107,4 @@ app.get('/api/mascotas/:id', (req, res) => {
 app.listen(PORT, () => {
   console.log(`Servidor en puerto ${PORT}`);
 });
+
