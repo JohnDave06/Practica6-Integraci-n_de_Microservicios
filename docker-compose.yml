@@ -1,0 +1,50 @@
+version: '3.8'
+
+services:
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "4200:4200"
+    environment:
+      - API_URL=http://localhost
+    networks:
+      - adoptaya-network
+
+  ms-mascotas:
+    build:
+      context: ./backend/ms-mascotas
+      dockerfile: Dockerfile
+    ports:
+      - "3001:3001"
+    networks:
+      - adoptaya-network
+    environment:
+      - PORT=3001
+
+  ms-postulaciones:
+    build:
+      context: ./backend/ms-postulaciones
+      dockerfile: Dockerfile
+    ports:
+      - "3002:3002"
+    networks:
+      - adoptaya-network
+    environment:
+      - PORT=3002
+
+  ms-contacto:
+    build:
+      context: ./backend/ms-contacto
+      dockerfile: Dockerfile
+    ports:
+      - "3003:3003"
+    networks:
+      - adoptaya-network
+    environment:
+      - PORT=3003
+
+networks:
+  adoptaya-network:
+    driver: bridge
