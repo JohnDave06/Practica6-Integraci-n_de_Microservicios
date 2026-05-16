@@ -19,6 +19,18 @@ export class ApiService {
     return this.http.get<any>(`${this.baseUrl}/api/mascotas/${id}`);
   }
 
+  crearMascota(data: any): Observable<any> {
+    return this.http.post<any>(`${this.baseUrl}/api/mascotas`, data);
+  }
+
+  actualizarMascota(id: number, data: any): Observable<any> {
+    return this.http.put<any>(`${this.baseUrl}/api/mascotas/${id}`, data);
+  }
+
+  eliminarMascota(id: number): Observable<any> {
+    return this.http.delete<any>(`${this.baseUrl}/api/mascotas/${id}`);
+  }
+
   // Postulaciones
   getPostulaciones(): Observable<any[]> {
     return this.http.get<any[]>('http://localhost:3002/api/postulaciones');

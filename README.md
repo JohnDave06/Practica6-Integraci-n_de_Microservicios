@@ -2,8 +2,8 @@
 
 ## Equipo 7
 
-- **johndave06** - John David
-- **1AngelST1** - Ángel
+Sarmiento Totolhua Angel
+Vergara Navarro Jonathan
 
 ---
 
@@ -176,62 +176,4 @@ Cada microservicio tiene su propia base de datos SQLite:
 - **Backend**: Node.js, Express 4.18.2, SQLite3
 - **DevOps**: Docker, Docker Compose
 - **Control de Versión**: Git
-
 ---
-
-## 📝 Commits
-
-Total de commits: 13
-
-1. Organizar proyecto: frontend y backend separados
-2. Agregar microservicio de mascotas con endpoints
-3. Agregar microservicio de postulaciones
-4. Agregar microservicio de contacto
-5. Agregar docker-compose para orquestación de servicios
-6. Agregar Dockerfiles para microservicios
-7. Agregar Dockerfile para frontend Angular
-8. Se mejoró docker-compose: se agregó healthchecks y dependencias
-9. Agregar endpoints /health en microservicios para healthchecks
-10. Agregar servicio API para comunicación con microservicios
-11. Crear componentes de pantallas y rutas de navegación
-12. Actualizar storage.service para usar backend en lugar de localStorage
-13. Documentación completa del proyecto
-
----
-
-## 👥 Contribuciones
-
-- **johndave06**: Estructura del proyecto, backend, APIs
-- **1AngelST1**: Frontend, componentes, integración
-
----
-
-## 📄 Licencia
-
-Proyecto educativo - Práctica 6 de Servicios Web (8vo Semestre)
-
-````
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-````
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
