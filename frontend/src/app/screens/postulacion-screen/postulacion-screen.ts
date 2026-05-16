@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { RouterModule } from '@angular/router';
+import { RouterModule, ActivatedRoute } from '@angular/router';
 import { ApiService } from '../../services/api.service';
 
 @Component({
@@ -24,17 +24,35 @@ export class PostulacionScreenComponent implements OnInit {
   error: string | null = null;
   exito = false;
   mascotas: any[] = [];
+  mascotaSeleccionada: any = null;
 
-  constructor(private apiService: ApiService) {}
+  constructor(
+    private apiService: ApiService,
+    private route: ActivatedRoute
+  ) {}
 
   ngOnInit() {
     this.cargarMascotas();
+    // Verificar si viene un ID de mascota en la URL
+    this.route.params.subscribe(params => {
+      if (params['id']) {
+        this.mascotaSeleccionada = params['id'];
+        this.formulario.nombre_mascota = params['id'];
+      }
+    });
   }
 
   cargarMascotas() {
     this.apiService.getMascotas().subscribe({
       next: (data) => {
         this.mascotas = data;
+        // Si viene un ID, pre-seleccionar esa mascota
+        if (this.mascotaSeleccionada) {
+          const mascota = data.find(m => m.id == this.mascotaSeleccionada);
+          if (mascota) {
+            this.formulario.nombre_mascota = mascota.id;
+          }
+        }
       },
       error: (err) => {
         console.error('Error al cargar mascotas:', err);

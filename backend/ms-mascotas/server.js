@@ -11,23 +11,16 @@ app.use(cors());
 app.use(express.json());
 
 // Base de datos
-const db = new sqlite3.Database(path.join(__dirname, 'mascotas.db'));
+const db = new sqlite3.Database(path.join(__dirname, 'mascotas.db'), (err) => {
+  if (err) {
+    console.error('Error al abrir la base de datos:', err);
+  } else {
+    console.log('Conectado a la base de datos SQLite');
+    initializarDB();
+  }
+});
 
-// Crear tabla si no existe
-db.run(`
-  CREATE TABLE IF NOT EXISTS mascotas (
-    id INTEGER PRIMARY KEY,
-    nombre TEXT,
-    especie TEXT,
-    edad INTEGER,
-    tamano TEXT,
-    descripcion TEXT,
-    imagen TEXT,
-    requisitos TEXT
-  )
-`);
-
-// Insertar datos de prueba
+// Datos de mascotas
 const mascotas = [
   {
     id: 1,
@@ -66,7 +59,7 @@ const mascotas = [
     edad: 3,
     tamano: 'Pequeño',
     descripcion: 'Gata juguetona y sociable',
-    imagen: 'https://cdn.pixabay.com/photo/2016/08/09/17/52/domestic-cat-1577428_1280.jpg',
+    imagen: 'https://images.milenio.com/Mj7I2Lt3vI5VsbJZOiAfmL6PyBI=/345x194/uploads/media/2025/08/10/minina-gatita-empleada-oxxo-puebla-4.jpg',
     requisitos: 'Tiempo de interacción diaria'
   },
   {
@@ -76,7 +69,7 @@ const mascotas = [
     edad: 3,
     tamano: 'Mediano',
     descripcion: 'Perro amigable y sociable con otros animales',
-    imagen: 'https://images.dog.ceo/breeds/labrador/Lab-mix-adult-male.jpg',
+    imagen: 'https://pampermut.com/blog/wp-content/uploads/2025/02/Plantilla-Blog-1733-x-1155-px-13.jpg',
     requisitos: 'Familia activa'
   },
   {
@@ -86,7 +79,7 @@ const mascotas = [
     edad: 2,
     tamano: 'Pequeño',
     descripcion: 'Gata mimosa y juguetona',
-    imagen: 'https://cdn.pixabay.com/photo/2019/03/15/09/39/cat-4056278_1280.jpg',
+    imagen: 'https://www.kebuena.com.mx/wp-content/uploads/2020/12/16_-9-17.png',
     requisitos: 'Cepillado regular'
   },
   {
@@ -96,7 +89,7 @@ const mascotas = [
     edad: 1,
     tamano: 'Pequeño',
     descripcion: 'Cachorro energético y mordedor de juguetes',
-    imagen: 'https://images.dog.ceo/breeds/corgi-pembroke/cooper1.jpg',
+    imagen: 'https://img.magnific.com/foto-gratis/perro-pug-aislado-sobre-fondo-blanco_2829-11416.jpg',
     requisitos: 'Adiestramiento y paciencia'
   },
   {
@@ -106,7 +99,7 @@ const mascotas = [
     edad: 5,
     tamano: 'Mediano',
     descripcion: 'Gata adulta tranquila y cariñosa',
-    imagen: 'https://cdn.pixabay.com/photo/2017/07/25/01/22/cat-2534027_1280.jpg',
+    imagen: 'https://www.purina.es/sites/default/files/styles/ttt_image_510/public/2024-02/sitesdefaultfilesstylessquare_medium_440x440public2022-06Siberian20Forest.2.jpg?itok=EKzt0Ezs',
     requisitos: 'Ambiente seguro'
   },
   {
@@ -116,7 +109,7 @@ const mascotas = [
     edad: 6,
     tamano: 'Grande',
     descripcion: 'Perro mayor muy calmado y dulce',
-    imagen: 'https://images.dog.ceo/breeds/ridgeback-rhodesian/n02091032_4589.jpg',
+    imagen: 'https://cdn.pixabay.com/photo/2016/12/13/05/15/puppy-1903313_1280.jpg',
     requisitos: 'Familia paciente con senior'
   },
   {
@@ -126,7 +119,7 @@ const mascotas = [
     edad: 3,
     tamano: 'Pequeño',
     descripcion: 'Gato peludo que adora ser acariciado',
-    imagen: 'https://cdn.pixabay.com/photo/2016/12/13/05/15/puppy-1903313_1280.jpg',
+    imagen: 'https://mivet.com/wp-content/uploads/2024/10/gato-siberiano-imagen.png',
     requisitos: 'Cepillado regular'
   },
   {
@@ -136,7 +129,7 @@ const mascotas = [
     edad: 2,
     tamano: 'Grande',
     descripcion: 'Perro fuerte y protector',
-    imagen: 'https://images.dog.ceo/breeds/boxer/n02108089_11627.jpg',
+    imagen: 'https://eq2imhfmrcc.exactdn.com/wp-content/uploads/2016/08/golden-retriever.jpg?strip=all',
     requisitos: 'Dueño experimentado'
   },
   {
@@ -146,26 +139,64 @@ const mascotas = [
     edad: 2,
     tamano: 'Pequeño',
     descripcion: 'Gata cariñosa que busca compañía',
-    imagen: 'https://cdn.pixabay.com/photo/2017/10/06/09/53/kitten-2821900_1280.jpg',
+    imagen: 'https://gricatsgatospersas.com/wp-content/uploads/2025/01/foca-1.jpg',
     requisitos: 'Ambiente con otros gatos'
   }
 ];
 
-// Insertar datos si la tabla está vacía
-db.get('SELECT COUNT(*) as count FROM mascotas', (err, row) => {
-  if (err) {
-    console.error('Error al verificar tabla:', err);
-    return;
-  }
-  if (row && row.count === 0) {
-    mascotas.forEach(m => {
-      db.run(
-        'INSERT INTO mascotas VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
-        [m.id, m.nombre, m.especie, m.edad, m.tamano, m.descripcion, m.imagen, m.requisitos]
-      );
+// Inicializar base de datos
+function initializarDB() {
+  // Crear tabla si no existe
+  db.run(`
+    CREATE TABLE IF NOT EXISTS mascotas (
+      id INTEGER PRIMARY KEY,
+      nombre TEXT,
+      especie TEXT,
+      edad INTEGER,
+      tamano TEXT,
+      descripcion TEXT,
+      imagen TEXT,
+      requisitos TEXT
+    )
+  `, (err) => {
+    if (err) {
+      console.error('Error al crear tabla:', err);
+      return;
+    }
+    
+    // Verificar si la tabla está vacía
+    db.get('SELECT COUNT(*) as count FROM mascotas', (err, row) => {
+      if (err) {
+        console.error('Error al contar mascotas:', err);
+        return;
+      }
+      
+      if (row && row.count === 0) {
+        console.log('Insertando datos de mascotas...');
+        // Insertar datos
+        let inserted = 0;
+        mascotas.forEach(m => {
+          db.run(
+            'INSERT INTO mascotas (id, nombre, especie, edad, tamano, descripcion, imagen, requisitos) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+            [m.id, m.nombre, m.especie, m.edad, m.tamano, m.descripcion, m.imagen, m.requisitos],
+            function(err) {
+              if (err) {
+                console.error('Error al insertar mascota:', err);
+              } else {
+                inserted++;
+                if (inserted === mascotas.length) {
+                  console.log('✓ ' + inserted + ' mascotas insertadas correctamente');
+                }
+              }
+            }
+          );
+        });
+      } else {
+        console.log('✓ Base de datos con ' + row.count + ' mascotas existentes');
+      }
     });
-  }
-});
+  });
+}
 
 // Health check
 app.get('/health', (req, res) => {

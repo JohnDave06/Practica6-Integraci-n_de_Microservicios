@@ -10,6 +10,7 @@ export const routes: Routes = [
   { path: 'catalogo', component: CatalogoScreenComponent },
   { path: 'detalle/:id', component: DetalleScreenComponent },
   { path: 'postular', component: PostulacionScreenComponent },
+  { path: 'postular/:id', component: PostulacionScreenComponent },
   { path: 'contacto', component: ContactoScreenComponent },
   { path: 'postulaciones', component: PostulacionesListaScreenComponent },
   { path: '**', redirectTo: '/catalogo' }

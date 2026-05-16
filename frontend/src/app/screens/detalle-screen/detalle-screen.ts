@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ActivatedRoute, RouterModule } from '@angular/router';
+import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { ApiService } from '../../services/api.service';
 import { Pet } from '../../models/pet.model';
 
@@ -18,7 +18,8 @@ export class DetalleScreenComponent implements OnInit {
 
   constructor(
     private apiService: ApiService,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
+    private router: Router
   ) {}
 
   ngOnInit() {
@@ -44,7 +45,7 @@ export class DetalleScreenComponent implements OnInit {
   }
 
   postular() {
-    // Navegar a pantalla de postulación
-    alert('Ir a pantalla de postulación para ' + this.mascota?.nombre);
+    // Navegar directamente a pantalla de postulación con ID de mascota
+    this.router.navigate(['/postular', this.mascota?.id]);
   }
 }
